@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Insurance Charges</title>
+  </head>
+  <body>
+    <h2>Insurance Charges</h2>
+    {% if ahmed is defined %}
+      <p><strong>Estimated charges:</strong> {{ ahmed }}</p>
+    {% endif %}
+    <form method="post" action="/predict">
+      <label>Age <input name="age" type="number" step="1" required></label>
+      <label>Sex
+        <select name="sex">
+          <option>male</option><option>female</option>
+        </select>
+      </label>
+      <label>BMI <input name="bmi" type="number" step="0.01" required></label>
+      <label>Children <input name="children" type="number" step="1" required></label>
+      <label>Smoker
+        <select name="smoker">
+          <option>no</option><option>yes</option>
+        </select>
+      </label>
+      <label>Region
+        <select name="region">
+          <option>northeast</option><option>northwest</option>
+          <option>southeast</option><option>southwest</option>
+        </select>
+      </label>
+      <button type="submit">Predict</button>
+    </form>
+  </body>
+</html>
